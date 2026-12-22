@@ -36,7 +36,7 @@ Validation and forms: Zod schemas shared between the form and the API, react-hoo
 
 Testing: Vitest for unit tests of pricing and ticket logic, Playwright for one end to end flow (register, pay with a Stripe test card, receive ticket, check in).
 
-Tooling: pnpm, ESLint, Prettier, public GitHub repo, GitHub Actions running lint, typecheck and tests on every pull request and doing all deployments with the Vercel CLI (see CLAUDE.md, Environments and deployment).
+Tooling: pnpm, ESLint, Prettier, public GitHub repo, GitHub Actions running lint, typecheck and tests on every pull request and doing all deployments with the Vercel CLI (see [deployment.md](deployment.md)).
 
 Monitoring: Vercel analytics and logs to start, Sentry free tier once tickets go on sale.
 

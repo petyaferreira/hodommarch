@@ -1,6 +1,8 @@
 # TASKS.md
 
-One task equals one branch equals one pull request. Do them in order inside a section; sections can be started in order only. Mark done as `[x] (#PR)`. Every PR has an Explanation section; tasks marked `[learn]` get the deepest one (see CLAUDE.md).
+The starting backlog. Each task becomes a GitHub issue, then this file is deleted (docs/contributing/tasks-and-issues.md). One task equals one branch equals one pull request. Tasks marked `[learn]` get the deepest Explanation (docs/contributing/pull-requests.md).
+
+Order: 0.1 to 0.7, 0.9, 0.17 (review bot), 2.1, 2.2, 0.18 (landing page), 0.11, 0.12, 0.14, 0.15 (so the landing page can go live), then what is left of section 0, then sections 1 to 6 in order.
 
 Task format: id, title, then Goal, Files, Done when.
 
@@ -24,8 +26,8 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: `pnpm lint` passes with zero warnings (`--max-warnings 0`).
 
 - [ ] 0.4 Git hooks: Husky, lint-staged, commitlint [learn]
-  Goal: Husky pre commit runs lint-staged (Prettier write and ESLint fix on staged files, typecheck on the whole project). commit-msg hook runs commitlint with the conventional config plus a custom rule that the scope is a task id like `3.7` or `docs`. Document the commit format in CONTRIBUTING.md.
-  Files: .husky/*, lint-staged config in package.json, commitlint.config.mjs, CONTRIBUTING.md.
+  Goal: Husky pre commit runs lint-staged (Prettier write and ESLint fix on staged files, typecheck on the whole project). commit-msg hook runs commitlint with the conventional config plus a custom rule for the scope described in docs/contributing/code-standards.md.
+  Files: .husky/*, lint-staged config in package.json, commitlint.config.mjs.
   Done when: a commit with an unformatted file or a bad message is refused locally.
 
 - [ ] 0.5 Unit tests: Vitest [learn]
@@ -38,25 +40,25 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Files: playwright.config.ts, e2e/smoke.spec.ts, package.json.
   Done when: `pnpm test:e2e` passes locally.
 
-- [ ] 0.7 `pnpm check` and README
-  Goal: script `check` that runs lint, typecheck, format:check and test in sequence. README.md: what the project is, stack, prerequisites (Node version, pnpm), first run, commands, link to docs/PLAN.md and CONTRIBUTING.md. docs/PLAN.md is already in the repo.
-  Files: package.json, README.md, docs/PLAN.md.
-  Done when: `pnpm check` is green and a new person can get to `pnpm dev` from the README alone.
+- [ ] 0.7 `./validate.sh` and README
+  Goal: `validate.sh` as docs/decisions/0003-one-check-validate-sh.md describes: lint, typecheck, format:check, test, build, Node version against `.nvmrc`, and `CLAUDE.md` at most 25 lines. Every check runs even after one fails, and the last line names the failed ones. Update the docs that say it does not exist yet. README.md: what the project is, stack, prerequisites (Node version, pnpm), first run, commands, link to docs/index.md and docs/contributing/index.md.
+  Files: validate.sh, README.md, docs/contributing/code-standards.md.
+  Done when: `./validate.sh` is green and a new person can get to `pnpm dev` from the README alone.
 
 - [ ] 0.8 Decision records
-  Goal: docs/decisions/000-template.md and 001 to 009: nextjs, vercel via github actions (not the vercel git integration), neon, drizzle, authjs magic link, stripe checkout, resend, eslint strict plus prettier, staging then manual promote. Reasons from docs/PLAN.md and CLAUDE.md.
+  Goal: decision records for the stack, with the next free numbers in the format of docs/decisions/index.md: nextjs, vercel via github actions (not the vercel git integration), neon, drizzle, authjs magic link, stripe checkout, resend, eslint strict plus prettier, staging then manual promote. Reasons from docs/PLAN.md and docs/deployment.md.
   Files: docs/decisions/*.md.
-  Done when: ten files, each under half a page, four headings each.
+  Done when: one record per choice, each about half a page, listed in the index.
 
 - [ ] 0.9 CI workflow on pull requests [learn]
-  Goal: `.github/workflows/ci.yml` on pull_request: checkout, setup Node from `.nvmrc`, pnpm with store cache, install with frozen lockfile, `pnpm check`, then a separate job for Playwright (install browsers, build, run e2e, upload the report as an artifact on failure). Concurrency group per branch so a new push cancels the old run. Explain each step and what the cache does.
+  Goal: `.github/workflows/ci.yml` on pull_request: checkout, setup Node from `.nvmrc`, pnpm with store cache, install with frozen lockfile, `./validate.sh`, then a separate job for Playwright (install browsers, build, run e2e, upload the report as an artifact on failure). Concurrency group per branch so a new push cancels the old run. Explain each step and what the cache does.
   Files: .github/workflows/ci.yml.
   Done when: both jobs green on the PR; a deliberately broken lint rule on a test branch turns it red.
 
-- [ ] 0.10 Branch protection and GitHub Environments (owner, documented)
-  Goal: docs/GITHUB-SETUP.md with the exact clicks: protect `main` (PR required, CI status checks required, no force push, linear history), create Environments `staging` (no reviewers) and `production` (required reviewer: owner, deployment branch `main` only). Owner performs it and confirms in the PR.
+- [ ] 0.10 GitHub Environments (owner, documented)
+  Goal: docs/GITHUB-SETUP.md with the exact clicks: create Environments `staging` (no reviewers) and `production` (required reviewer: owner, deployment branch `main` only). Owner performs it and confirms in the PR.
   Files: docs/GITHUB-SETUP.md.
-  Done when: a direct push to `main` is refused and the two Environments exist.
+  Done when: the two Environments exist. No branch protection (docs/decisions/0001-no-branch-protection.md).
 
 - [ ] 0.11 Environment variables scaffold [learn]
   Goal: `.env.example` with placeholders for DATABASE_URL, AUTH_SECRET, AUTH_URL, RESEND_API_KEY, EMAIL_FROM, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, NEXT_PUBLIC_APP_URL, APP_ENV (local, staging, production). `src/lib/env.ts` validates with Zod at startup, exports a typed `env`. `.env*.local` gitignored. Explain server versus `NEXT_PUBLIC_` variables.
@@ -87,6 +89,17 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Goal: `.github/dependabot.yml` weekly for npm and github-actions, grouped minor and patch updates. `.github/CODEOWNERS` with the owner. PR template `.github/pull_request_template.md` with the What, Why, How to verify, Explanation, Notes sections.
   Files: .github/*.
   Done when: template appears on new PRs.
+
+- [ ] 0.17 Claude review bot
+  Goal: `.github/workflows/claude-code-review.yml` and `claude.yml`, adapted from vandrekalender-wp: review every PR against docs/principles and docs/decisions, post one summary comment that ends with a verdict line, and fail when no review was posted. Owner installs the Claude GitHub App on the repo and adds the secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`).
+  Files: .github/workflows/claude-code-review.yml, .github/workflows/claude.yml, docs/contributing/pull-requests.md.
+  Done when: a new PR gets a review comment.
+
+- [ ] 0.18 Landing page with email signup (needs a decision first)
+  Decide first (owner): where the emails are stored (a Resend audience, or our own table, which needs 1.1 first), and the season to announce.
+  Goal: one page in Bulgarian and English: what Ходом марш is, Sofia, 10 km and 30 km, and a "tell me when registration opens" form with an email field, a consent text, a success and an error state, and a way to unsubscribe. A short privacy page that says what is stored and why. No date and no prices until the owner gives them.
+  Files: src/app/[locale]/page.tsx, src/app/[locale]/privacy/page.tsx, src/components/signup/*, messages/*.json.
+  Done when: an address submitted on the page is stored once, also when it is sent twice, and the page looks right at 360 px and 1280 px.
 
 ## Section 1: database
 
