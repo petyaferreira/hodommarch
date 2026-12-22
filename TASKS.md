@@ -2,7 +2,7 @@
 
 The starting backlog. Each task becomes a GitHub issue, then this file is deleted (docs/contributing/tasks-and-issues.md). One task equals one branch equals one pull request. Tasks marked `[learn]` get the deepest Explanation (docs/contributing/pull-requests.md).
 
-Order: 0.1 to 0.7, 0.9, 0.17 (review bot), 2.1, 2.2, 0.18 (landing page), 0.11, 0.12, 0.14, 0.15 (so the landing page can go live), then what is left of section 0, then sections 1 to 6 in order.
+Order: 0.1 to 0.7, 0.9, 0.17 (review bot), 2.1, 2.2, 0.11, 0.18 (landing page), 0.10, 0.12, 0.14, 0.15 (so the landing page can go live), then what is left of section 0, then sections 1 to 6 in order.
 
 Task format: id, title, then Goal, Files, Done when.
 
@@ -51,7 +51,7 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: one record per choice, each about half a page, listed in the index.
 
 - [ ] 0.9 CI workflow on pull requests [learn]
-  Goal: `.github/workflows/ci.yml` on pull_request: checkout, setup Node from `.nvmrc`, pnpm with store cache, install with frozen lockfile, `./validate.sh`, then a separate job for Playwright (install browsers, build, run e2e, upload the report as an artifact on failure). Concurrency group per branch so a new push cancels the old run. Explain each step and what the cache does.
+  Goal: `.github/workflows/ci.yml` on pull_request and on workflow_call (so the staging deploy in 0.14 can run the same checks): checkout, setup Node from `.nvmrc`, pnpm with store cache, install with frozen lockfile, `./validate.sh`, then a separate job for Playwright (install browsers, build, run e2e, upload the report as an artifact on failure). Concurrency group per branch so a new push cancels the old run. Explain each step and what the cache does.
   Files: .github/workflows/ci.yml.
   Done when: both jobs green on the PR; a deliberately broken lint rule on a test branch turns it red.
 
@@ -61,7 +61,7 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: the two Environments exist. No branch protection (docs/decisions/0001-no-branch-protection.md).
 
 - [ ] 0.11 Environment variables scaffold [learn]
-  Goal: `.env.example` with placeholders for DATABASE_URL, AUTH_SECRET, AUTH_URL, RESEND_API_KEY, EMAIL_FROM, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, NEXT_PUBLIC_APP_URL, APP_ENV (local, staging, production). `src/lib/env.ts` validates with Zod at startup, exports a typed `env`. `.env*.local` gitignored. Explain server versus `NEXT_PUBLIC_` variables.
+  Goal: `.env.example` with placeholders for DATABASE_URL, AUTH_SECRET, AUTH_URL, RESEND_API_KEY, EMAIL_FROM, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, NEXT_PUBLIC_APP_URL, APP_ENV (local, staging, production). `src/lib/env.ts` validates with Zod at startup, exports a typed `env`. It requires only the variables the app already uses, at first NEXT_PUBLIC_APP_URL and APP_ENV; the task that first uses another one adds it here. `.env*.local` gitignored. Explain server versus `NEXT_PUBLIC_` variables.
   Files: .env.example, src/lib/env.ts, .gitignore.
   Done when: app fails fast with a clear message when a required variable is missing.
 
@@ -76,12 +76,12 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: every PR gets a working preview URL with its own database.
 
 - [ ] 0.14 Staging deploy on merge to main [learn]
-  Goal: `.github/workflows/deploy-staging.yml` on push to `main`: environment `staging`, run migrations against DATABASE_URL_STAGING (`pnpm db:migrate`), `vercel build` and `vercel deploy --prebuilt --prod` to the staging project (its "production" is our staging), then a smoke check that fetches the deployed URL and expects 200. Concurrency so deploys queue.
+  Goal: `.github/workflows/deploy-staging.yml` on push to `main`: first call `ci.yml` and stop if it fails (docs/decisions/0001-no-branch-protection.md), then in environment `staging` `vercel build` and `vercel deploy --prebuilt --prod` to the staging project (its "production" is our staging), then a smoke check that fetches the deployed URL and expects 200. Concurrency so deploys queue. No migration step yet: 1.2 adds it with the first migration.
   Files: .github/workflows/deploy-staging.yml.
-  Done when: merging a PR updates the staging site within minutes and the run is visible under the `staging` Environment.
+  Done when: merging a PR updates the staging site within minutes, the run is visible under the `staging` Environment, and a failing check stops the deploy.
 
 - [ ] 0.15 Manual promote to production [learn]
-  Goal: `.github/workflows/deploy-production.yml` with `workflow_dispatch` only, input `sha` defaulting to the current `main` head, environment `production` (which pauses for the owner's approval), checks out that sha, runs migrations against DATABASE_URL_PRODUCTION, `vercel build` and `vercel deploy --prebuilt --prod` to the production project, smoke check, creates a git tag `release-YYYYMMDD-HHMM` and a GitHub Release with the commit list since the last tag. Document in docs/DEPLOY.md part 2: how to promote, how to roll back (re run with the previous release tag's sha).
+  Goal: `.github/workflows/deploy-production.yml` with `workflow_dispatch` only, input `sha` defaulting to the current `main` head, environment `production` (which pauses for the owner's approval), checks out that sha, `vercel build` and `vercel deploy --prebuilt --prod` to the production project, smoke check, creates a git tag `release-YYYYMMDD-HHMM` and a GitHub Release with the commit list since the last tag. No migration step yet: 1.2 adds it. Document in docs/DEPLOY.md part 2: how to promote, how to roll back (re run with the previous release tag's sha).
   Files: .github/workflows/deploy-production.yml, docs/DEPLOY.md.
   Done when: running the workflow waits for approval, then deploys the chosen commit to production, and a second run with an older sha rolls back.
 
@@ -96,7 +96,7 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: a new PR gets a review comment.
 
 - [ ] 0.18 Landing page with email signup (needs a decision first)
-  Decide first (owner): where the emails are stored (a Resend audience, or our own table, which needs 1.1 first), and the season to announce.
+  Decide first (owner): where the emails are stored (a Resend audience, or our own table, which needs 0.12 and 1.1 first and moves the migration step from 1.2 here), and the season to announce.
   Goal: one page in Bulgarian and English: what Ходом марш is, Sofia, 10 km and 30 km, and a "tell me when registration opens" form with an email field, a consent text, a success and an error state, and a way to unsubscribe. A short privacy page that says what is stored and why. No date and no prices until the owner gives them.
   Files: src/app/[locale]/page.tsx, src/app/[locale]/privacy/page.tsx, src/components/signup/*, messages/*.json.
   Done when: an address submitted on the page is stored once, also when it is sent twice, and the page looks right at 360 px and 1280 px.
@@ -109,9 +109,9 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: `pnpm db:studio` opens against a Neon dev database (owner supplies DATABASE_URL).
 
 - [ ] 1.2 Schema: event and distance
-  Goal: tables `event` (id, slug unique, name, date, city, description, status enum draft/open/closed/finished, created_at) and `distance` (id, event_id fk, name, km numeric, capacity int, start_time, cutoff_minutes int). Generate migration.
-  Files: src/db/schema.ts, drizzle/0000_*.sql.
-  Done when: migration applies cleanly on a fresh database.
+  Goal: tables `event` (id, slug unique, name, date, city, description, status enum draft/open/closed/finished, created_at) and `distance` (id, event_id fk, name, km numeric, capacity int, start_time, cutoff_minutes int). Generate migration. Add `pnpm db:migrate` before the deploy step in every deploy workflow that exists (preview, staging, production), against that environment's database.
+  Files: src/db/schema.ts, drizzle/0000_*.sql, .github/workflows/*.yml.
+  Done when: migration applies cleanly on a fresh database, and merging the PR applies it on staging.
 
 - [ ] 1.3 Schema: price
   Goal: table `price` (id, distance_id fk, amount_cents int, currency char(3) default EUR, valid_from, valid_to, label enum early/regular/late). Migration.
@@ -168,7 +168,7 @@ Every task here is explained in the PR as if to someone who has never set up a p
 ## Section 3: orders, tickets, payment
 
 - [ ] 3.1 Schema: order, ticket, participant
-  Goal: tables `order` (id, buyer_email, stripe_checkout_session_id unique nullable, stripe_payment_intent_id nullable, amount_cents, currency, status enum pending/paid/refunded/cancelled, created_at), `ticket` (id, order_id fk, distance_id fk, code unique, status enum valid/checked_in/finished/cancelled), `participant` (id, ticket_id fk unique, first_name, last_name, birth_year, phone, emergency_contact_name, emergency_contact_phone, shirt_size enum, waiver_version, waiver_accepted_at, marketing_consent bool). Migration.
+  Goal: tables `order` (id, distance_id fk, buyer_email, stripe_checkout_session_id unique nullable, stripe_payment_intent_id nullable, amount_cents, currency, status enum pending/paid/refunded/cancelled, hold_expires_at, created_at), `participant` (id, order_id fk, first_name, last_name, birth_year, phone, emergency_contact_name, emergency_contact_phone, shirt_size enum, waiver_version, waiver_accepted_at, marketing_consent bool), `ticket` (id, participant_id fk unique, code unique, status enum valid/checked_in/finished/cancelled). A participant exists from the pending order on; a ticket only after payment, and the unique participant_id means never two for one person. Migration.
   Files: src/db/schema.ts, drizzle/0002_*.sql.
   Done when: migration applies.
 
@@ -178,7 +178,7 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: tests pass.
 
 - [ ] 3.3 Pricing and capacity logic
-  Goal: `src/lib/pricing.ts` with `quote(distance, prices, quantity, now)` returning unit price, total, label, or an error if no price or capacity exceeded. `capacityLeft(distance, soldCount)`. Pure, tested, including boundary dates.
+  Goal: `src/lib/pricing.ts` with `quote(distance, prices, quantity, now)` returning unit price, total, label, or an error if no price or capacity exceeded. `capacityLeft(distance, takenCount)`, where taken places are the participants in paid orders plus those in pending orders whose hold has not expired (docs/decisions/0005-pending-orders-hold-places.md). Pure, tested, including boundary dates.
   Files: src/lib/pricing.ts, test.
   Done when: tests cover early/regular/late transitions and sold out.
 
@@ -188,34 +188,34 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: form validates, quote updates, sold out distances are disabled.
 
 - [ ] 3.5 Registration form, step 2
-  Goal: per ticket participant fields (from 3.1), buyer email, waiver checkbox with version, marketing consent checkbox unchecked by default. react-hook-form with Zod. On submit call a server action that creates a pending `order` with tickets and participants and returns the order id.
+  Goal: per ticket participant fields (from 3.1), buyer email, waiver checkbox with version, marketing consent checkbox unchecked by default. react-hook-form with Zod. On submit call a server action that creates a pending `order` with its participants, no tickets, and returns the order id. In one database transaction: lock the distance row, count the taken places (3.3), refuse with a clear message if too few are left, else insert the order with `hold_expires_at` 35 minutes ahead. This needs an interactive transaction, which the Neon driver supports over WebSockets (`Pool`), not over HTTP.
   Files: src/app/[locale]/register/details/page.tsx, src/app/actions/create-order.ts.
-  Done when: a pending order with N tickets and N participants exists after submit.
+  Done when: a pending order with N participants and no tickets exists after submit, and two simultaneous orders for the last place give one order and one refusal.
 
 - [ ] 3.6 Stripe client and Checkout session
-  Goal: install stripe. `src/lib/stripe.ts` client. Route handler `POST /api/checkout` that takes an order id, verifies it is pending and amounts match the current quote, creates a Checkout Session (mode payment, line items per distance, customer_email, metadata order_id, success and cancel URLs), stores the session id on the order, returns the URL. Step 2 redirects to it.
+  Goal: install stripe. `src/lib/stripe.ts` client. Route handler `POST /api/checkout` that takes an order id, verifies it is pending and amounts match the current quote, creates a Checkout Session (mode payment, line items per distance, customer_email, metadata order_id, success and cancel URLs, `expires_at` 30 minutes ahead, the shortest Stripe allows), stores the session id on the order, returns the URL. If the order already has an open session, return that one; if its session is complete and only the webhook is still missing, go to the success page. That way an order is never paid twice. For a new session, repeat the capacity check from 3.5 without counting this order, and set `hold_expires_at` to 5 minutes after the session expires, in the same kind of transaction. Step 2 redirects to it.
   Files: src/lib/stripe.ts, src/app/api/checkout/route.ts.
   Done when: test mode redirect to Stripe works with a 4242 card.
 
 - [ ] 3.7 Stripe webhook [learn]
-  Goal: `POST /api/stripe/webhook`: read raw body, verify signature with STRIPE_WEBHOOK_SECRET, handle `checkout.session.completed`: find order by session id, if already paid return 200 (idempotent), else set paid, store payment intent id, set tickets valid. Handle `checkout.session.expired`: set order cancelled. Log unknown events and return 200. Document local testing with `stripe listen`.
+  Goal: `POST /api/stripe/webhook`: read raw body, verify signature with STRIPE_WEBHOOK_SECRET, handle `checkout.session.completed`: find order by session id; if it is not paid yet, in one transaction set it paid, store the payment intent id and create one valid ticket per participant. If it is already paid, skip that part but carry on to what comes after it (the emails in 3.10), so a retry finishes what failed. A payment that arrives after the hold expired still gets its tickets; log it as an error. Handle `checkout.session.expired`: set order cancelled. Log unknown events and return 200. Document local testing with `stripe listen`.
   Files: src/app/api/stripe/webhook/route.ts, docs/STRIPE.md.
-  Done when: a test payment flips the order to paid exactly once even if the event is replayed.
+  Done when: a test payment flips the order to paid and creates one ticket per participant, and replaying the event changes nothing.
 
 - [ ] 3.8 Success and cancel pages
   Goal: `/register/success?order=<id>`: reads the order from the database and shows paid state or "still processing, refresh" if pending. `/register/cancel`: order stays pending, offer to try again. Never mark anything from these pages.
   Files: src/app/[locale]/register/success/page.tsx, cancel/page.tsx.
   Done when: refreshing success after webhook shows tickets.
 
-- [ ] 3.9 Resend and ticket email
-  Goal: install resend and @react-email/components. `src/emails/ticket.tsx` template: event, distance, participant name, ticket code, QR image, what to bring, link to the participant page (route comes in section 4). Send one email per ticket from the webhook after marking paid, idempotent (store `ticket.email_sent_at`, add column with migration).
-  Files: src/lib/email.ts, src/emails/ticket.tsx, migration.
-  Done when: test payment delivers one email per ticket to the buyer.
-
-- [ ] 3.10 QR code
+- [ ] 3.9 QR code
   Goal: generate the QR as a PNG data URL or an image route `/api/ticket/[code]/qr` (no auth, code is the secret) encoding the ticket code. Use a small library (qrcode).
   Files: src/app/api/ticket/[code]/qr/route.ts.
   Done when: QR scans to the code on a phone.
+
+- [ ] 3.10 Resend and ticket email
+  Goal: install resend and @react-email/components. `src/emails/ticket.tsx` template: event, distance, participant name, ticket code, QR image (3.9), what to bring, link to the participant page (route comes in section 4). The webhook sends one email for each ticket of the paid order where `ticket.email_sent_at` is empty (add the column with a migration), and fills it in after each send. If a send fails, return 500 so Stripe retries the event. Pass the ticket id as Resend's idempotency key, which stops a duplicate for 24 hours if we crash between sending and saving.
+  Files: src/lib/email.ts, src/emails/ticket.tsx, migration.
+  Done when: test payment delivers one email per ticket to the buyer, and after a failed send a replayed event sends only the missing ones.
 
 - [ ] 3.11 End to end test
   Goal: Playwright test: open home, register one ticket for 10 km, fill details, pay with Stripe test card, simulate webhook (call the handler with a constructed event and the test signing secret, or use stripe CLI in CI if feasible), assert success page shows the ticket and the database has a paid order.

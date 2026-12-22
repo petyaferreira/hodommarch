@@ -6,7 +6,7 @@ This is the target setup. The workflows do not exist yet; tasks 0.11 to 0.15 in 
 |---|---|---|---|
 | Local | `pnpm dev`, secrets in `.env.local` | Personal Neon branch | Test mode |
 | Preview | By GitHub Actions for every PR, URL posted as a PR comment | A Neon branch per PR | Test mode |
-| Staging | By GitHub Actions on every push to `main` | Neon branch `staging` | Test mode |
+| Staging | By GitHub Actions on every push to `main`, after the checks pass | Neon branch `staging` | Test mode |
 | Production | By hand: the "Promote to production" workflow, approved by Petya | Neon branch `main` | Live mode |
 
 Staging and production are two Vercel projects. Vercel's own Git integration is off, so every deploy goes through GitHub Actions with the Vercel CLI and production only changes when Petya promotes a commit.

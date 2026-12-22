@@ -8,6 +8,7 @@ Decisions already taken, so nobody proposes the opposite again without knowing w
 | [0002](0002-github-issues-for-tasks.md) | Tasks are GitHub issues, not a file in the repo | 22 Dec 2026 |
 | [0003](0003-one-check-validate-sh.md) | `./validate.sh` is the one check, locally and in CI | 22 Dec 2026 |
 | [0004](0004-petya-merges-every-pr.md) | Petya merges every PR | 22 Dec 2026 |
+| [0005](0005-pending-orders-hold-places.md) | A pending order holds its places while the buyer pays | 22 Dec 2026 |
 
 ## Adding a record
 
