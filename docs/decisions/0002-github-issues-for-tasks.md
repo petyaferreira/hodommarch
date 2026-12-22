@@ -4,7 +4,7 @@ Decided 22 December 2026 with Petya.
 
 ## Decision
 
-GitHub Issues is the only to-do list. TASKS.md is the starting backlog: its tasks become issues, then the file is deleted.
+GitHub Issues is the only to-do list. The starting backlog was a file, TASKS.md; its tasks became issues and the file was deleted.
 
 ## Why
 

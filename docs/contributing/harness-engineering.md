@@ -18,6 +18,6 @@ The repo is set up so an agent can take an issue to a reviewed PR without someon
 4. **The review bot prompt**, for judgement calls a script cannot make.
 5. **Docs**, to describe how things work and point at the check. A rule that lives only in prose is last.
 
-`./validate.sh` and the review bot do not exist yet: tasks 0.7 and 0.17 in [TASKS.md](../../TASKS.md).
+`./validate.sh` and the review bot do not exist yet: issues [#10](https://github.com/petyaferreira/hodommarch/issues/10) and [#12](https://github.com/petyaferreira/hodommarch/issues/12).
 
 Inspired by [Kody's harness engineering guide](https://github.com/kody-hq/kody/blob/main/docs/contributing/harness-engineering.md) and OpenAI's [Harness engineering](https://openai.com/index/harness-engineering/).
