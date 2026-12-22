@@ -1,6 +1,6 @@
 # Two-way and one-way doors
 
-A two-way door is cheap to reverse: ship it and change it if it is wrong. A one-way door is expensive to undo once it reaches production. Spend the review there, and ask Petya before walking through one.
+Some changes can be undone with one more PR. Others cannot be undone once they reach production, or only at a high price. Review time goes to the second kind, and Petya says yes before we do one. Every PR description says which kind it is.
 
 - **One-way:** public URLs, the database schema once it holds real data, participant data, ticket codes that have been emailed, anything that charges or refunds money, emails to participants.
 - **Two-way:** CSS, copy, components, docs, checks, CI steps.

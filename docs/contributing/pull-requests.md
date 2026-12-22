@@ -18,6 +18,7 @@ Every PR starts from an issue ([tasks-and-issues.md](tasks-and-issues.md)). Pety
 
 - **What:** two or three sentences.
 - **Why:** the issue (`Closes #<n>`) and the decision record, if one applies.
+- **Door:** two-way or one-way ([what that means](../principles/two-way-doors.md)).
 - **How to verify:** exact commands or clicks.
 - **Explanation:** see below.
 - **Notes for Petya:** doubts, placeholders she must fill in, new secrets, follow-ups.

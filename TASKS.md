@@ -86,7 +86,7 @@ Every task here is explained in the PR as if to someone who has never set up a p
   Done when: running the workflow waits for approval, then deploys the chosen commit to production, and a second run with an older sha rolls back.
 
 - [ ] 0.16 Dependabot and CODEOWNERS
-  Goal: `.github/dependabot.yml` weekly for npm and github-actions, grouped minor and patch updates. `.github/CODEOWNERS` with the owner. PR template `.github/pull_request_template.md` with the What, Why, How to verify, Explanation, Notes sections.
+  Goal: `.github/dependabot.yml` weekly for npm and github-actions, grouped minor and patch updates. `.github/CODEOWNERS` with the owner. PR template `.github/pull_request_template.md` with the sections from docs/contributing/pull-requests.md.
   Files: .github/*.
   Done when: template appears on new PRs.
 

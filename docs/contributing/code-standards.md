@@ -19,7 +19,8 @@ Secrets go in `.env.local`, which git ignores, with a placeholder in `.env.examp
 
 ## Tests
 
-- Vitest for pure logic: pricing, capacity, ticket codes. No tests for framework glue.
+- What deserves a test: [test-behaviour.md](../principles/test-behaviour.md).
+- Vitest for pure logic: pricing, capacity, ticket codes.
 - One Playwright test for the registration flow, `e2e/register.spec.ts`. Extend it, do not copy it.
 
 ## Translations
