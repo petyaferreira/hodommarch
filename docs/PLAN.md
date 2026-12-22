@@ -50,11 +50,11 @@ distance: id, event_id, name (10 km, 30 km), km, capacity, start_time, cutoff_mi
 
 price: id, distance_id, amount_cents, currency, valid_from, valid_to, label (early, regular, late).
 
-order: id, buyer_email, stripe_checkout_session_id, stripe_payment_intent_id, amount_cents, currency, status (pending, paid, refunded, cancelled), created_at.
+order: id, distance_id, buyer_email, stripe_checkout_session_id, stripe_payment_intent_id, amount_cents, currency, status (pending, paid, refunded, cancelled), hold_expires_at, created_at. A pending order holds its places until hold_expires_at ([decision 0005](decisions/0005-pending-orders-hold-places.md)).
 
-ticket: id, order_id, distance_id, code (random, unguessable, goes in the QR), status (valid, checked_in, finished, cancelled).
+ticket: id, participant_id, code (random, unguessable, goes in the QR), status (valid, checked_in, finished, cancelled). Created by the Stripe webhook, one per participant.
 
-participant: id, ticket_id, first_name, last_name, birth_year, phone, emergency_contact_name, emergency_contact_phone, shirt_size, waiver_version, waiver_accepted_at, marketing_consent.
+participant: id, order_id, first_name, last_name, birth_year, phone, emergency_contact_name, emergency_contact_phone, shirt_size, waiver_version, waiver_accepted_at, marketing_consent.
 
 checkin: id, ticket_id, type (start, finish), at, by_user_id.
 
