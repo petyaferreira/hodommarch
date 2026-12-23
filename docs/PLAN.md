@@ -6,7 +6,22 @@ Status: decided: custom build with Next.js, deployed on Vercel.
 
 The site is the marketing page and the registration system for the first edition of the event, and a public portfolio project.
 
-Edition one needs exactly seven things: a marketing page, a registration form, payment, a ticket with a QR code, a participant page, a check in page, and an admin list. Everything else is edition two.
+Edition one needs: a marketing page with a calendar of walks, a page per walk, a registration form with a cart, payment, a ticket with a QR code, a participant page, a check in page, and an admin overview where records can be edited. Everything else is edition two.
+
+## How it works for the visitor
+
+1. The home page presents Ходом марш and lists the upcoming walks. Each walk has a city and a date.
+2. The walk page shows its distances (in Sofia: 10, 30 and 50 km), each with its own price, GPX file, cutoff time and start slots.
+3. A start slot is a start time with a limited number of places, for example 50 people every 30 minutes, so toilets, support points and teams are not overloaded. The buyer picks the slot ([decision 0006](decisions/0006-start-slots.md)).
+4. The cart holds tickets for one walk, also for different distances ([decision 0007](decisions/0007-one-order-one-walk.md)).
+5. The buyer logs in, or creates an account with name, email, address and birthdate, before paying ([decision 0008](decisions/0008-account-before-payment.md)).
+6. Their own details are filled in from the account. For every other person they enter name, email and birthdate. The buyer is the guardian of a child; the age limits wait for [#69](https://github.com/petyaferreira/hodommarch/issues/69).
+7. They pay by card, Apple Pay or Google Pay on the Stripe page.
+8. After payment the buyer gets a confirmation email with every ticket. A participant with another email gets their own ticket there: start number, start time and QR code.
+9. The buyer lands on their account page: upcoming and past walks, QR codes, their own details, and the details of the people they bought tickets for.
+10. The admin overview shows each participant with name, email, birthdate, walk, date, distance, start time and price paid. An admin can edit the details.
+
+The account and admin pages always read from the database and never from a cache. An open page fetches again when its tab gets focus, and every 30 seconds while it is visible. So an admin's change reaches the participant without a reload, and there is no websocket service to run.
 
 ## Technology decisions and reasons
 
@@ -44,32 +59,34 @@ Monitoring: Vercel analytics and logs to start, Sentry free tier once tickets go
 
 Keep it this small until edition one has happened.
 
-event: id, slug, name, date, city, description, status (draft, open, closed, finished).
+event: id, slug, name, date, city, meeting_point, description, status (draft, open, closed, finished). One row per walk.
 
-distance: id, event_id, name (10 km, 30 km), km, capacity, start_time, cutoff_minutes.
+distance: id, event_id, name (10 km, 30 km, 50 km), km, gpx_path, cutoff_minutes. Its capacity is the sum of its slots, so it is not stored.
+
+start_slot: id, distance_id, starts_at, capacity.
 
 price: id, distance_id, amount_cents, currency, valid_from, valid_to, label (early, regular, late).
 
-order: id, distance_id, buyer_email, stripe_checkout_session_id, stripe_payment_intent_id, amount_cents, currency, status (pending, paid, refunded, cancelled), hold_expires_at, created_at. A pending order holds its places until hold_expires_at ([decision 0005](decisions/0005-pending-orders-hold-places.md)).
+order: id, event_id, user_id (the buyer), stripe_checkout_session_id, stripe_payment_intent_id, amount_cents, currency, status (pending, paid, refunded, cancelled), hold_expires_at, created_at. A pending order holds its places until hold_expires_at ([decision 0005](decisions/0005-pending-orders-hold-places.md)).
 
-ticket: id, participant_id, code (random, unguessable, goes in the QR), status (valid, checked_in, finished, cancelled). Created by the Stripe webhook, one per participant.
+participant: id, order_id, start_slot_id (which gives the distance), amount_cents (the price of this place when it was bought), first_name, last_name, email, birth_date, phone, emergency_contact_name, emergency_contact_phone, shirt_size, waiver_version, waiver_accepted_at, guardian_accepted_at (only for a child; the guardian is the buyer), marketing_consent.
 
-participant: id, order_id, first_name, last_name, birth_year, phone, emergency_contact_name, emergency_contact_phone, shirt_size, waiver_version, waiver_accepted_at, marketing_consent.
+ticket: id, participant_id, event_id, start_number (unique within the walk), code (random, unguessable, goes in the QR), status (valid, checked_in, finished, cancelled). Created by the Stripe webhook, one per participant.
 
 checkin: id, ticket_id, type (start, finish), at, by_user_id.
 
-user: Auth.js tables (user, account, session, verification_token). A user is linked to participants by email.
+user: Auth.js tables (user, account, session, verification_token), with first_name, last_name, birth_date, address and role added to user. A user sees the tickets they bought and those with their email.
 
 ## Phases
 
-The detailed tasks are [GitHub issues](https://github.com/petyaferreira/hodommarch/issues), numbered in the order to build them. The landing page and the deploys come before the rest of their phases, so the page can go live early.
+The detailed tasks are [GitHub issues](https://github.com/petyaferreira/hodommarch/issues), built in the order their "Waits for" lines give. The landing page and the deploys come before the rest of their phases, so the page can go live early.
 
 0. Repository, standards, CI and deployment.
 1. Database.
 2. Public site.
-3. Orders, tickets and payment.
-4. Participant accounts.
+3. Login and profile.
+4. Orders, tickets, payment and the account page.
 5. Event day tools.
 6. Go live.
 
-Not in edition one: timing integration, multiple events and cities, organizer dashboard, coupons, team registrations, Google login, a mobile check in app, a waiting list when sold out, rate limiting on public routes, an admin audit log.
+Not in edition one: timing integration, creating walks from an admin page (the seed script does it), several walks in one order, coupons, team registrations, Google login, a mobile check in app, a waiting list when sold out, rate limiting on public routes, an admin audit log.
