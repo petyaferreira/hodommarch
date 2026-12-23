@@ -1,22 +1,24 @@
-# 0006: Walkers start in slots, and the buyer picks the slot
+# 0006: Participants choose a start slot about a week before the walk
 
 Decided 23 December 2026 with Petya.
 
 ## Decision
 
-Each distance has start slots: a start time and a number of places, for example 50 people every 30 minutes. The buyer picks a slot for each ticket. Full slots are disabled.
+A ticket is for a distance, not for a start time. While tickets are sold, each distance has a maximum number of participants and a planned start, shown as approximate.
+
+About a week before the walk an admin closes registration and creates the start slots from the real number of participants: the longest distance first, and the next distance after the last slot of the one before. Everyone then gets an email to choose a slot on their account page. The buyer chooses for people without their own email, such as children.
+
+An admin starts this by hand. There is no scheduled job, because someone has to look at the slots before the emails go out.
 
 ## Why
 
-A few hundred people starting together would overload the toilets, the support points and the teams. Picking lets friends and families start together.
+A few hundred people starting together would overload the toilets, the support points and the teams. How many slots a distance needs is only known once people have registered.
 
 ## Alternatives considered
 
-- One start time per distance: everybody arrives at once.
-- The system assigns the earliest free slot: a simpler form, but it can split a group.
-
-Slots belong to one distance. Three distances with 50 places at 08:00 still send 150 people, so whoever sets up a walk spreads the times across distances.
+- Choose the slot when buying: we would have to guess the number of slots per distance.
+- Assign every slot without asking: it can split friends and families.
 
 ## Revisit when
 
-The start area gets crowded because distances start at the same time. A limit per walk and time would then be needed.
+The last slot starts too late for its walkers to finish in daylight. Slots add up: 400 people in groups of 50 every 30 minutes are 8 slots, and the last starts 3.5 hours after the first.

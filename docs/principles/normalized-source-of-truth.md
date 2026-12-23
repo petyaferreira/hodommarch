@@ -4,7 +4,7 @@ Keep each fact in one place. Anything that can be computed from it is computed w
 
 ## Example
 
-"How many places are left" is computed from the start slot's capacity and its taken places. There is no `places_left` column, because a refund or a failed webhook would leave it wrong.
+"How many places are left" is computed from the distance's capacity and its sold tickets. There is no `places_left` column, because a refund or a failed webhook would leave it wrong.
 
 A copy is right when it records what was true at a moment: `order.amount_cents` is what the buyer paid, and must not change when the price does.
 

@@ -4,7 +4,7 @@ Decided 23 December 2026 with Petya.
 
 ## Decision
 
-An order holds up to 5 tickets for one walk. Each ticket has its own distance and start slot.
+An order holds up to 5 tickets for one walk. Each ticket has its own distance.
 
 ## Why
 

@@ -4,7 +4,7 @@ Decided 23 December 2026 with Petya.
 
 ## Decision
 
-Choosing distances, slots and tickets needs no login. Before entering participants, the buyer logs in with the link sent to their email; a new buyer also fills in name, address and birthdate. The cart is in the URL the link returns to, so it survives opening the email on another device.
+Choosing distances and tickets needs no login. Before entering participants, the buyer logs in with the link sent to their email; a new buyer also fills in name and birthdate. The cart is in the URL the link returns to, so it survives opening the email on another device.
 
 The cart does not hold places. The hold starts when the participants are submitted ([decision 0005](0005-pending-orders-hold-places.md)).
 
