@@ -12,7 +12,7 @@ Edition one needs: a marketing page with a calendar of walks, a page per walk, a
 
 1. The home page presents Ходом марш and lists the upcoming walks. Each walk has a city and a date.
 2. The walk page shows its distances (in Sofia: 10, 30 and 50 km), each with its own price, GPX file, cutoff time and planned start. The longest distance starts first.
-3. Buying a ticket does not include an exact start time. About a week before the walk an admin creates start slots from the number of participants, for example 50 people every 30 minutes, and everyone gets an email to choose one ([decision 0006](decisions/0006-start-slots.md)).
+3. Buying a ticket does not include an exact start time. About a week before the walk an admin creates start slots from the number of participants plus some spare places, for example 50 people every 30 minutes, and everyone gets an email to choose one. Registration stays open until a time set per walk, which can be the day itself; late buyers choose a slot right after paying ([decision 0006](decisions/0006-start-slots.md)).
 4. The cart holds tickets for one walk, also for different distances ([decision 0007](decisions/0007-one-order-one-walk.md)).
 5. The buyer logs in, or creates an account with name, email and birthdate, before paying ([decision 0008](decisions/0008-account-before-payment.md)).
 6. Their own details are filled in from the account. For every other person they enter name, email and birthdate. The buyer is the guardian of a child; the age limits wait for [#69](https://github.com/petyaferreira/hodommarch/issues/69).
@@ -64,7 +64,7 @@ Keep it this small until edition one has happened.
 
 One event has many distances. In PostgreSQL that is not an array inside `event`: each distance is its own row in `distance`, and its `event_id` says which walk it belongs to. The code still gets a walk with a list of distances, because the query joins them. Separate rows let a price, a slot or a participant point to exactly one distance.
 
-event: id, slug, name, date, city, meeting_point, description, status (draft, open, closed, finished). One row per walk. The four texts have a Bulgarian and an English column each (name_bg, name_en).
+event: id, slug, name, date, city, meeting_point, description, registration_closes_at, status (draft, open, closed, finished). One row per walk. Tickets are sold while the status is open and registration_closes_at has not passed; closed stops sales early. The four texts have a Bulgarian and an English column each (name_bg, name_en).
 
 event_image: id, event_id, url, alt_bg, alt_en, position. The first one is the cover.
 
