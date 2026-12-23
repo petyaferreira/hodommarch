@@ -2,7 +2,7 @@
 
 GitHub Issues is the project's to-do list ([decision 0002](../decisions/0002-github-issues-for-tasks.md)).
 
-**Until the issues exist:** [TASKS.md](../../TASKS.md) holds the starting backlog. Turn each task into one issue (title, Goal, Files, Done when, labels), in the order TASKS.md gives, then delete TASKS.md in a PR and fix every link to it. After that this paragraph goes too.
+The build plan is issues [#4](https://github.com/petyaferreira/hodommarch/issues/4) to [#63](https://github.com/petyaferreira/hodommarch/issues/63), numbered in the order to do them. Next is the lowest open number whose "Waits for" issues are closed.
 
 ## Starting work
 

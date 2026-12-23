@@ -2,7 +2,7 @@
 
 ## Checks
 
-The goal is one command, `./validate.sh`, that CI runs too ([decision 0003](../decisions/0003-one-check-validate-sh.md)). Task 0.7 in [TASKS.md](../../TASKS.md) creates it. Until then run the scripts that exist in `package.json`: `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm test`.
+The goal is one command, `./validate.sh`, that CI runs too ([decision 0003](../decisions/0003-one-check-validate-sh.md)). Issue [#10](https://github.com/petyaferreira/hodommarch/issues/10) creates it. Until then run the scripts that exist in `package.json`: `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm test`.
 
 ## Code
 
@@ -34,4 +34,4 @@ Forms have labels, buttons have text, colour contrast passes, and the check in p
 
 ## Commits
 
-[Conventional Commits](https://www.conventionalcommits.org) with the issue number as scope, one line, imperative: `feat(12): add Stripe webhook`. While work still comes from TASKS.md, use the task id: `feat(0.1): initialise Next.js app`.
+[Conventional Commits](https://www.conventionalcommits.org) with the issue number as scope, one line, imperative: `feat(12): add Stripe webhook`.

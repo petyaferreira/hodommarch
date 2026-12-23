@@ -1,6 +1,6 @@
 # Environments and deployment
 
-This is the target setup. The workflows do not exist yet; tasks 0.11 to 0.15 in [TASKS.md](../TASKS.md) build them.
+This is the target setup. The workflows do not exist yet; issues [#15](https://github.com/petyaferreira/hodommarch/issues/15), [#17](https://github.com/petyaferreira/hodommarch/issues/17) to [#20](https://github.com/petyaferreira/hodommarch/issues/20) and [#22](https://github.com/petyaferreira/hodommarch/issues/22) build them.
 
 | Environment | Deployed | Database | Stripe |
 |---|---|---|---|

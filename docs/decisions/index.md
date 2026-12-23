@@ -12,4 +12,4 @@ Decisions already taken, so nobody proposes the opposite again without knowing w
 
 ## Adding a record
 
-Next free number, `NNNN-short-title.md`, about half a page: **Decision**, **Why**, **Alternatives considered**, **Revisit when**. The reasons for the stack are in [PLAN.md](../PLAN.md) until task 0.8 moves them here.
+Next free number, `NNNN-short-title.md`, about half a page: **Decision**, **Why**, **Alternatives considered**, **Revisit when**. The reasons for the stack are in [PLAN.md](../PLAN.md) until issue [#21](https://github.com/petyaferreira/hodommarch/issues/21) moves them here.

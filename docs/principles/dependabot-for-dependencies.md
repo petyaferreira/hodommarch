@@ -1,6 +1,6 @@
 # Dependabot watches every dependency file
 
-When a project gets dependencies, it gets `.github/dependabot.yml`. A dependency nobody watches stays on the version it was added with, and its security fixes go unnoticed. Task 0.16 in [TASKS.md](../../TASKS.md) adds the file.
+When a project gets dependencies, it gets `.github/dependabot.yml`. A dependency nobody watches stays on the version it was added with, and its security fixes go unnoticed. Issue [#23](https://github.com/petyaferreira/hodommarch/issues/23) adds the file.
 
 ## Rules
 

@@ -62,7 +62,7 @@ user: Auth.js tables (user, account, session, verification_token). A user is lin
 
 ## Phases
 
-The detailed tasks are in TASKS.md, one section per phase.
+The detailed tasks are [GitHub issues](https://github.com/petyaferreira/hodommarch/issues), numbered in the order to build them. The landing page and the deploys come before the rest of their phases, so the page can go live early.
 
 0. Repository, standards, CI and deployment.
 1. Database.
@@ -72,4 +72,4 @@ The detailed tasks are in TASKS.md, one section per phase.
 5. Event day tools.
 6. Go live.
 
-Not in edition one: timing integration, multiple cities, organizer dashboard, coupons, team registrations, Google login, a mobile check in app.
+Not in edition one: timing integration, multiple events and cities, organizer dashboard, coupons, team registrations, Google login, a mobile check in app, a waiting list when sold out, rate limiting on public routes, an admin audit log.
