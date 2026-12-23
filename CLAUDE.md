@@ -1,6 +1,6 @@
 # hodommarch
 
-Registration and marketing site for Ходом марш, a long distance walking event in Bulgaria (first edition in Sofia, 10 km and 30 km). Next.js, TypeScript, PostgreSQL, Stripe, deployed on Vercel. Also a public portfolio project: clear code and small, well explained changes matter more than speed.
+Registration and marketing site for Ходом марш, long distance walking events in Bulgaria (first walk in Sofia: 10, 30 and 50 km). Next.js, TypeScript, PostgreSQL, Stripe, deployed on Vercel. Also a public portfolio project: clear code and small, well explained changes matter more than speed.
 
 Never push to `main`, never force push, never merge. Petya reviews and merges every PR.
 

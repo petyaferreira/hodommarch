@@ -2,7 +2,7 @@
 
 GitHub Issues is the project's to-do list ([decision 0002](../decisions/0002-github-issues-for-tasks.md)).
 
-The build plan is issues [#4](https://github.com/petyaferreira/hodommarch/issues/4) to [#63](https://github.com/petyaferreira/hodommarch/issues/63), numbered in the order to do them. Next is the lowest open number whose "Waits for" issues are closed.
+The build plan is issues [#4](https://github.com/petyaferreira/hodommarch/issues/4) to [#63](https://github.com/petyaferreira/hodommarch/issues/63), plus [#67](https://github.com/petyaferreira/hodommarch/issues/67) to [#69](https://github.com/petyaferreira/hodommarch/issues/69) and [#71](https://github.com/petyaferreira/hodommarch/issues/71) to [#76](https://github.com/petyaferreira/hodommarch/issues/76). Next is the lowest open number whose "Waits for" issues are closed.
 
 ## Starting work
 

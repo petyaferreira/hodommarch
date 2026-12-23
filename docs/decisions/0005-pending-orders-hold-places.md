@@ -4,7 +4,7 @@ Decided 22 December 2026 with Petya.
 
 ## Decision
 
-A pending order holds its places for about 30 minutes. Taken places are the participants in paid orders plus those in pending orders whose `hold_expires_at` is in the future. Capacity is checked in the same database transaction that creates the hold, with the distance row locked.
+A pending order holds its places for about 30 minutes. Taken places are the participants in paid orders plus those in pending orders whose `hold_expires_at` is in the future. Capacity is checked in the same database transaction that creates the hold, with the rows of the ordered distances locked, always in id order so two orders cannot block each other.
 
 The Stripe Checkout session expires after 30 minutes and the hold 5 minutes later, so a payment made in the last minute still has its place when the webhook arrives.
 
